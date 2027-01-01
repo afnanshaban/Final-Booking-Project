@@ -357,25 +357,10 @@ function generateTimeSlots() {
             time + workSettings.slotDuration
             );
         
-
-    if (
-    time < 11 * 60 &&
-    time + workSettings.slotDuration > 11 * 60
-    ) {
-    continue;
-    }
-
-    if (
-    time >= 11 * 60 &&
-    time < 12 * 60
-    ) {
-    continue;
-    }
-
-    slots.push({
-        start: start,
-        end: end
-    });
+            slots.push({
+                start: start,
+                end: end
+            });
 
 
 }
@@ -451,6 +436,8 @@ function selectTime(slot) {
     selectedTime = slot;
 
     studentForm.classList.remove("hidden");
+
+    bookigForm.classList.remove("hidden");
 
     selectedTimeElement.textContent =
     "الموعد المختار: " +
@@ -645,6 +632,8 @@ const project = document.getElementById("projectTitle").value.trim();
         displayTimeSlots();
 
         studentForm.classList.remove("hidden");
+
+        bookingForm.classList.add("hidden");
 
 
         
