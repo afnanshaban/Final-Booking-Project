@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام حجز مواعيد المناقشة</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!--Header-->
+    <header class="header">
+        <div class="container">
+            <h1>مناقشة المشاريع النهائية</h1>
+            <p>نظام حجز مواعيد مناقشة المشاريع</p>
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <!--Booking Steps-->
+
+        <section class="steps">
+            <div class="step active" id="step1">
+                <span>1</span>
+                <p>المساق</p>
+            </div>
+
+            <div class="step" id="step2">
+                <span>2</span>
+                <p>المحاضر</p>
+            </div>
+
+            <div class="step" id="step3">
+                <span>3</span>
+                <p>اليوم</p>
+            </div>
+
+            <div class="step" id="step4">
+                <span>4</span>
+                <p>الموعد</p>
+            </div>
+
+        </section>
+
+        <!--Course Selection-->
+        <section class="booking-section" id="courseSection">
+
+            <h2>اختر المساق</h2>
+            <p>اختر المساق الذي تريد مناقشة مشروعك فيه.</p>
+
+            <div class="cards" id="coursesContainer"></div>
+        </section>
+
+        <!---Instructor Selection-->
+        <section class="booking-section hidden" id="instructorSection">
+
+            <h2>اختر المحاضر</h2>
+            <p>اختر احد محاضري المساق المحدد.</p>
+
+            <div class="cards" id="instructorsContainer"></div>
+
+            <button class="back-button" id="backToCourses">
+                العودة الى المساقات
+            </button>
+        </section>
+
+        <!--Day Selection-->
+
+        <section class="booking-section hidden" id="daySelection">
+
+            <h2>اختر يوم المناقشة</h2>
+            <p>حدد اليوم المناسب من الايام المتاحة للمحاضر.</p>
+
+            <div class="cards" id="dayContainer"></div>
+
+            <button class="back-button" id="backToInstructors">
+                العودة الى المحاضرين
+            </button>
+
+        </section>
+
+        <!--Time Selection-->
+
+        <section class="booking-section hidden" id="timeSection">
+
+            <h2>اختر موعد المناقشة</h2>
+            <p id="bookingInfo"></p>
+
+            <div class="booking-layout">
+
+                <div class="times-container">
+                    <h3>الفترات الزمنية</h3>
+
+                    <div id="timeSlots" class="time-slots"></div>
+
+                    <div class="legend">
+                        <span class="available-color"></span>
+                        متاح
+
+                        <span class="booked-color"></span>
+                        محجوز
+
+                        <span class="break-color"></span>
+                        استراحة
+                    </div>
+                </div>
+
+                <!--Student Form-->
+                <div class="student-form hidden" id="studentform">
+
+                    <h3>بيانات الطالب</h3>
+
+                    <p id="selectedTime"></p>
+
+                    <form id="bookingform" novalidate>
+
+                        <label for="studentName">الاسم الكامل</label>
+                        <input
+                        type="text"
+                        id="studentName"
+                        minlength="3"
+                        maxlength="100"
+                        required
+                        autocomplete="name"
+                        >
+
+                        <small class="field-error" id="nameError"></small>
+
+                        <label for="studentId">الرقم الجامعي</label>
+                        <input
+                        type="text"
+                        id="studentId"
+                        pattern="[0-9]{8}"
+                        minlength="8"
+                        maxlength="8"
+                        required
+                        >
+                        <small class="field-error" id="idError"></small>
+
+                        <label for="studentEmail">البريد الالكتروني</label>
+                        <input
+                        type="email"
+                        id="studentEmail"
+                        dir="ltr"
+                        maxlength="100"
+                        required
+                        autocomplete="email"
+                        >
+
+                        <small class="field-error" id="emailError"></small>
+
+                        <label for="projectTitle">عنوان المشروع</label>
+                        <input
+                        type="text"
+                        id="projectTitle"
+                        minlength="5"
+                        maxlength="100"
+                        required
+                        >
+
+                        <small class="field-error" id="projectError"></small>
+
+                        <button type="submit" class="confirm-button">
+                            تاكيد الحجز
+                        </button>
+
+                    </form>
+
+                    <div id="message"></div>
+                </div>
+
+            </div>
+
+            <button class="back-button" id="backToDays">
+                العودة الى الايام
+            </button>
+
+        </section>
+
+    </main>
+
+    <!--Footer-->
+    <footer>
+        <p>نظام حجز مواعيد مناقشة المشاريع النهائية</p>
+        <p>جامعة الاقصى - قسم نظم المعلومات الادارية</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,387 @@
+/* General Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #087f83;
+    --secondary-color: #173f52;
+    --background-color: #f1f6f6;
+    --white-color: #ffffff;
+    --text-color: #263b45;
+    --border-color: #dce7e7;
+    --success-color: #d9f1ec;
+    --danger-color: #f8dfe2;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Header */
+.header {
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+    padding: 25px 0;
+    border-bottom: 5px solid var(--primary-color);
+}
+
+.header h1 {
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 14px;
+    color: #d7e8e8;
+}
+
+/* Booking Steps */
+.steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.step {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--white-color);
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: #777;
+}
+
+.step span {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #e8eeee;
+    font-weight: bold;
+}
+
+.step.active {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.step.active span {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Booking Sections */
+.booking-section {
+    background-color: var(--white-color);
+    padding: 30px;
+    margin-bottom: 35px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.booking-section h2 {
+    color: var(--secondary-color);
+    margin-bottom: 8px;
+    font-size: 23px;
+}
+
+.booking-section > p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background-color: #f9fbfb;
+    border: 1px solid var(--border-color);
+    padding: 22px;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+    color: var(--secondary-color);
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+/* Buttons */
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.select-button,
+.confirm-button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 6px;
+    width: 100%;
+    font-size: 15px;
+    transition: 0.3s;
+    transform: translateY(0);
+}
+
+.select-button:active,
+.confirm-button:active {
+    transform: scale(0.98);
+}
+
+.select-button:hover,
+.confirm-button:hover {
+    background-color: var(--secondary-color);
+}
+
+.back-button {
+    background-color: #e9f0f0;
+    color: var(--secondary-color);
+    padding: 10px 20px;
+    margin-top: 22px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.back-button:hover {
+    background-color: #d7e5e5;
+}
+
+/* Hidden Section */
+.hidden {
+    display: none !important;
+}
+
+/* Booking Layout */
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.times-container,
+.student-form {
+    background-color: #f9fbfb;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    padding: 20px;
+}
+
+.times-container h3,
+.student-form h3 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+/* Time Slots */
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.time-slot {
+    padding: 12px 5px;
+    border-radius: 6px;
+    background-color: var(--success-color);
+    color: #087f83;
+    border: 1px solid #b9dfd7;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.time-slot:hover:not(:disabled) {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.time-slot.booked {
+    background-color: var(--danger-color);
+    color: #b04450;
+    border-color: #efc3c8;
+    cursor: not-allowed;
+}
+
+.time-slot.break {
+    background-color: #e6e9eb;
+    color: #666;
+    border-color: #d5dadd;
+    cursor: not-allowed;
+}
+
+.time-slot:disabled {
+    opacity: 1;
+}
+
+/* Legend */
+.legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+.available-color,
+.booked-color,
+.break-color {
+    width: 13px;
+    height: 13px;
+    display: inline-block;
+    border-radius: 3px;
+}
+
+.available-color {
+    background-color: var(--success-color);
+}
+
+.booked-color {
+    background-color: var(--danger-color);
+}
+
+.break-color {
+    background-color: #e6e9eb;
+}
+
+/* Student Form */
+.student-form label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.student-form input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: inherit;
+    outline: none;
+}
+
+.student-form input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 3px rgba(8, 127, 131, 0.15);
+}
+
+.confirm-button {
+    margin-top: 20px;
+}
+
+/*Message */
+#message {
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.success-message {
+    color: #087f52;
+}
+
+.error-message {
+    color: #c03948;
+}
+
+/* Footer */
+footer {
+    background-color: var(--secondary-color);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .steps {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .step {
+        min-width: 40%;
+        font-size: 13px;
+    }
+
+    .booking-section {
+        padding: 18px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .time-slots {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.field-error {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    min-height: 18px;
+}
+
+.input-error {
+    border-color: #dc3545 !important;
+    background-color: #fffafa;
+}
